@@ -1,0 +1,5 @@
+{
+  "name": "rust-agent-guidelines",
+  "description": "Rust guidelines for coding agents",
+  "author": { "name": "Joosep Simm" }
+}

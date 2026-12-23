@@ -1,0 +1,5 @@
+allow-dbg-in-tests = true
+allow-unwrap-in-tests = true
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "wait for a signal, or use recv_timeout" },
+]

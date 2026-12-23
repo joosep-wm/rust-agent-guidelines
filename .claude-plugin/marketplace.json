@@ -1,0 +1,11 @@
+{
+  "name": "rust-agent-guidelines",
+  "owner": { "name": "Joosep Simm" },
+  "plugins": [
+    {
+      "name": "rust-agent-guidelines",
+      "source": "./",
+      "description": "Rust guidelines for coding agents"
+    }
+  ]
+}
