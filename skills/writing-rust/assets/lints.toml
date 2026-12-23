@@ -19,3 +19,9 @@ unwrap_used = "warn"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 must_use_candidate = "allow"
+
+# Optional, for numeric code with many float conversions. These also hide integer casts.
+# cast_possible_truncation = "allow"
+# cast_possible_wrap = "allow"
+# cast_precision_loss = "allow"
+# cast_sign_loss = "allow"

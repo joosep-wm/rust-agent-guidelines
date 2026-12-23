@@ -55,9 +55,9 @@ The sources disagree in some places. This repository makes these choices:
 
 | Subject | Choice | Reason |
 |---|---|---|
-| `unwrap` | Not in production code | It gives no reason when it fails. |
+| `unwrap` | Not in production code | It does not name the invariant that failed. |
 | `expect` | Only for an invariant of the program | Apollo's skill forbids it. Microsoft permits a panic for a bug. |
-| `clippy::pedantic` | On, with exceptions | Microsoft does the same. An agent can fix the extra hits at a low cost. |
+| `clippy::pedantic` | On, with exceptions | Microsoft does the same. An agent can fix most extra hits at a low cost. Numeric code can turn off the `cast_*` lints. |
 | `redundant_clone` | Not in the default lints | Zed and Codex deny it, but it is in the unstable `nursery` group. |
 | Traits for mocks | Avoid them in applications | Microsoft recommends mockable I/O for libraries. |
 

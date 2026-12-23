@@ -1,5 +1,7 @@
 allow-dbg-in-tests = true
 allow-unwrap-in-tests = true
-disallowed-methods = [
-    { path = "std::thread::sleep", reason = "wait for a signal, or use recv_timeout" },
-]
+
+# Optional. A sleep until a deadline is correct in a paced loop, so enable this only if the project has none.
+# disallowed-methods = [
+#     { path = "std::thread::sleep", reason = "wait for a signal, or use recv_timeout" },
+# ]

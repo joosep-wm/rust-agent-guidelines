@@ -35,8 +35,13 @@ cannot break the lints in the middle of a task.
 - Do not enable the full `restriction` group. Its lints contradict each other.
 - Do not enable `indexing_slicing`, `panic` or `expect_used` for a full existing crate. Enable them
   in modules that read external data: `#![warn(clippy::indexing_slicing)]` at the top of the module.
-- Use `disallowed-methods` for project rules, such as a ban on `std::thread::sleep`. Write the
-  correct alternative in `reason`, because the agent reads it in the error.
+- Use `disallowed-methods` for project rules. Write the correct alternative in `reason`, because the
+  agent reads it in the error. The ban on `std::thread::sleep` in `clippy.toml` is optional, because a
+  paced loop needs a sleep.
+- Enable the `cast_*` exceptions in `lints.toml` only for numeric code. Most float conversions have no
+  alternative to `as`.
+- `allow-unwrap-in-tests` does not cover each helper in `tests/`. Put
+  `#![expect(clippy::unwrap_used, reason = "test helpers")]` at the top of a file that gets hits.
 
 To add a lint to an existing crate, count the hits first. Fix them in a separate change.
 

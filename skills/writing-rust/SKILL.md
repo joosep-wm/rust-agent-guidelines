@@ -51,7 +51,8 @@ These actions make a check pass and leave the defect. Do them only if the user a
 - Add a sleep or a retry to a flaky test.
 - Add an ignore entry to `deny.toml`.
 
-If a lint is wrong at one place, use the narrowest scope and give the reason:
+If a lint is wrong at one place, you can add `#[expect]` without a question. Use the narrowest scope,
+give the reason, and name each new `#[expect]` in your report:
 
 ```rust
 #[expect(clippy::cast_possible_truncation, reason = "the protocol limits the length to 255")]
@@ -70,7 +71,8 @@ Sort each failure into one of two classes:
 
 Then apply these rules:
 
-- Do not use `unwrap` in production code. It gives no reason when it fails.
+- Do not use `unwrap` in production code. `expect` names the invariant that failed, and `unwrap` does
+  not.
 - Do not index or slice external data. Use `get`, `split_first`, `first_chunk` or a parser.
 - Do not discard an error with `let _ =` or `.ok()`, unless the loss is correct. A name or a
   one-line comment must show why.
@@ -93,8 +95,10 @@ Make an invalid state impossible to write, but only where a mistake has a cost.
   exchanged by mistake. Do not wrap every primitive.
 - **Match exhaustively.** Avoid `_ =>` on your own enums, so a new variant gives a compile error.
 - **Do not pass a bare `bool` or `None`** if the call site then reads `open(true, None)`.
-- **Convert numbers explicitly.** Use `From` for a lossless conversion and `TryFrom` if the value
-  can be out of range. `as` truncates, wraps or saturates without an error.
+- **Convert integers explicitly.** Use `From` for a lossless conversion and `TryFrom` if the value
+  can be out of range. `as` truncates or wraps without an error.
+- **Use `as` between floats and integers** when `From` does not exist. The standard library has no
+  `TryFrom` there. A float to integer `as` saturates, and NaN becomes 0, so check external values first.
 
 ## Ownership
 
